@@ -8,6 +8,9 @@ const mongoose = require("mongoose");
 const connectDB = require("./config/db");
 
 const app = express();
+const routes = require("./routes/users.js");
+app.use("/", routes);
+
 
 if (process.env.TRUST_PROXY) {
     const trustProxy = process.env.TRUST_PROXY;
